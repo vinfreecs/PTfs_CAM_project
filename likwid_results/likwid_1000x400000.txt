@@ -1,0 +1,28 @@
+Total number of threads active = 18
+[36mTESTS started
+There are 4 tests to pass[0m
+CG iterations = 20
+Performance CG = 470.956440 [MLUP/s]
+[32mTest[ 1/ 4] Solver::CG - residual check success
+[0m[32mTest[ 2/ 4] Solver::CG - error check success
+[0mPCG iterations = 20
+Performance PCG = 325.144924 [MLUP/s]
+[32mTest[ 3/ 4] Solver::PCG - residual check success
+[0m[32mTest[ 4/ 4] Solver::PCG - error check success
+[0m[36mCongrats !!!, You did it !
+All tests passed[0m
+
+----------------------------------------------------------------------------------
+ 				  Timing Summary
+
+----------------------------------------------------------------------------------
+       FUNCTION |	     COUNTS |	  TOTAL TIME (s) |	  TIME/COUNT (s) |
+----------------------------------------------------------------------------------
+          AXPBY |	        443 |	 5.820302916e+01 |	 1.313838130e-01 |
+    DOT_PRODUCT |	        109 |	 1.452458300e+01 |	 1.332530550e-01 |
+  APPLY_STENCIL |	         45 |	 8.766029000e+00 |	 1.948006444e-01 |
+             CG |	          1 |	 1.698670900e+01 |	 1.698670900e+01 |
+     GS_PRE_CON |	         21 |	 5.257855000e+00 |	 2.503740476e-01 |
+            PCG |	          1 |	 2.460441300e+01 |	 2.460441300e+01 |
+----------------------------------------------------------------------------------
+

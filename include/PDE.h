@@ -41,6 +41,7 @@ class PDE{
          * @param res The Grid where result has to be stores
          */
         void applyStencil(Grid *res, Grid *u);
+        double apply_dot_stencil(Grid* lhs,Grid* x, double alpha_0);
         /*@brief Applies one complete forward and backward substitution
          * required for GS preconditioning
          *
@@ -49,7 +50,8 @@ class PDE{
          * @param scale_rhs: scale rhs with diag
          * @param rev: In rev direction
          */
-        void GSPreCon(Grid *rhs, Grid *u);
+        double GSPreCon(Grid *rhs, Grid *u);
+        double GSPreCon_dot(Grid* rhs, Grid* x);
         /*@brief Solves for x:A*x=b
          *
          * @param x: Unknown Grid

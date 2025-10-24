@@ -124,5 +124,8 @@ void axpby(Grid *res, double a, Grid *x, double b, Grid *y, bool halo=false);
 void copy(Grid *res, double a, Grid *x, bool halo=false);
 double dotProduct(Grid *x,Grid *y, bool halo=false);
 bool isSymmetric(Grid *u, double tol=1e-10, bool halo=false);
+double axpby_dot(Grid* lhs, double a, Grid* x,
+                 double b, Grid* y, bool halo);
+double axpby_double_dot(Grid* x, Grid* p, Grid* r, Grid* v, double lambda, bool halo);
 
 #endif // GRID_H

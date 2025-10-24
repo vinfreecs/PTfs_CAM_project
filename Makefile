@@ -1,4 +1,4 @@
-CXX ?= g++
+CXX ?= icpx
 LIKWID ?= off
 
 FLAGS =
@@ -35,6 +35,7 @@ endif
 CXXFLAGS = $(FLAGS) $(EXTRA_FLAGS)
 
 DEPS = Grid.o PDE.o Solver.o timer.o
+
 
 all: clean test perf
 

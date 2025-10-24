@@ -1,0 +1,31 @@
+perf code 2000 20000:
+Total number of threads active = 18
+Performance CG = 513.560567 [MLUP/s]
+Performance PCG = 331.549322 [MLUP/s]
+
+perf code 20000 2000:
+Total number of threads active = 18
+Performance CG = 511.942007 [MLUP/s]
+Performance PCG = 241.750272 [MLUP/s]
+
+perf code 1000 400000:
+Total number of threads active = 18
+Performance CG = 471.784292 [MLUP/s]
+Performance PCG = 325.574553 [MLUP/s]       
+
+72 threads 4 numa domains :
+perf code 2000 20000:
+Total number of threads active = 72
+Performance CG = 2054.337219 [MLUP/s]
+Performance PCG = 746.794617 [MLUP/s]
+
+perf code 20000 2000:
+Total number of threads active = 72
+Performance CG = 2080.662067 [MLUP/s]
+Performance PCG = 218.249952 [MLUP/s]
+
+perf code 1000 400000:
+Total number of threads active = 72
+Performance CG = 1869.258893 [MLUP/s]
+PCG iterations = 20
+Performance PCG = 756.465916 [MLUP/s]

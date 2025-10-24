@@ -30,13 +30,16 @@ int SolverClass::CG(int niter, double tol)
 
     while( (iter<niter) && (alpha_0>tol*tol) && (IS_VALID(alpha_0)) )
     {
-        pde->applyStencil(v,p);
-        lambda =  alpha_0/dotProduct(v,p);
+        // pde->applyStencil(v,p);
+        // lambda =  alpha_0/dotProduct(v,p);
+        lambda = pde->apply_dot_stencil(v,p,alpha_0);
         //Update x
-        axpby(x, 1.0, x, lambda, p);
-        //Update r
-        axpby(r, 1.0, r, -lambda, v);
-        alpha_1 = dotProduct(r,r);
+        // axpby(x, 1.0, x, lambda, p);
+        // //Update r
+        // // axpby(r, 1.0, r, -lambda, v);
+        // // alpha_1 = dotProduct(r,r);
+        // alpha_1 = axpby_dot(r, 1.0, r, -lambda, v, false);
+        alpha_1 = axpby_double_dot(x, p, r, v, lambda, false);
         //Update p
         axpby(p, 1.0, r, alpha_1/alpha_0, p);
         alpha_0 = alpha_1;
@@ -82,16 +85,21 @@ int SolverClass::PCG(int niter, double tol)
 
     while( (iter<niter) && (res_norm_sq>tol*tol) && (IS_VALID(res_norm_sq)) )
     {
-        pde->applyStencil(v,p);
-        lambda =  alpha_0/dotProduct(v,p);
+        // pde->applyStencil(v,p);
+        // lambda =  alpha_0/dotProduct(v,p);
+        lambda = pde->apply_dot_stencil(v,p,alpha_0);
         //Update x
-        axpby(x, 1.0, x, lambda, p);
-        //Update r
-        axpby(r, 1.0, r, -lambda, v);
-        res_norm_sq = dotProduct(r,r);
+        // axpby(x, 1.0, x, lambda, p);
+        // //Update r
+        // // axpby(r, 1.0, r, -lambda, v);
+        // // res_norm_sq = dotProduct(r,r);
+        // res_norm_sq = axpby_dot(r, 1.0, r, -lambda, v, false);
+        res_norm_sq = axpby_double_dot(x, p, r, v, lambda, false);
         //Update z
-        pde->GSPreCon(r, z);
-        alpha_1 = dotProduct(r,z);
+        // pde->GSPreCon(r, z);
+        // alpha_1 = dotProduct(r,z);
+        alpha_1 = pde->GSPreCon(r, z);
+
         //Update p
         axpby(p, 1.0, z, alpha_1/alpha_0, p);
         alpha_0 = alpha_1;
